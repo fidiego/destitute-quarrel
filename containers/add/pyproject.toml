@@ -1,0 +1,10 @@
+[project]
+name = "add"
+version = "0.1.0"
+description = "Addition service"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.116.1",
+    "uvicorn>=0.35.0",
+]
