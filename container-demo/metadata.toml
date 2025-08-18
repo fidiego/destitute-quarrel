@@ -1,0 +1,5 @@
+version = "v2"
+
+description  = "Container Demo App Config"
+display_name = "Container Demo App Config for minimal resources"
+readme       = "./readme.md"

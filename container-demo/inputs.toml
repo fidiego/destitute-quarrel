@@ -1,0 +1,39 @@
+#:schema https://api.nuon.co/v1/general/config-schema?source=inputs
+[[group]]
+name         = "dns"
+description  = "DNS Configrations"
+display_name = "Configurations for the root domain for Route53"
+
+[[input]]
+name         = "domain"
+description  = "domain for the AWS API Gateway e.g., nuon.run or stage.nuon.run"
+default      = "nuon.run"
+display_name = "Domain"
+group        = "dns"
+
+[[input]]
+name         = "sub_domain"
+description  = "The sub domain for the AWS API Gateway"
+default      = "api"
+display_name = "Sub Domain"
+group        = "dns"
+
+[[group]]
+name         = "ghcr"
+description  = "GHCR Configuration"
+display_name = "Details for the ECR  configuration for the pull through cache"
+
+[[input]]
+name         = "upstream_registry_url"
+description  = "The registry URL of the upstream ghcr.io registry to use as the source."
+default      = "ghcr.io"
+display_name = "Upstream Registry URI"
+group        = "ghcr"
+
+
+[[input]]
+name         = "username"
+description  = "The username with which to authenticate."
+default      = ""
+display_name = "Github GHCR username"
+group        = "ghcr"
