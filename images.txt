@@ -1,0 +1,3 @@
+add ghcr.io/fidiego/destitute-quarrel/add:db68c05b2084a90476c15eb54164ae4a85fe3b27
+greet ghcr.io/fidiego/destitute-quarrel/greet:db68c05b2084a90476c15eb54164ae4a85fe3b27
+hello-world ghcr.io/fidiego/destitute-quarrel/hello-world:db68c05b2084a90476c15eb54164ae4a85fe3b27

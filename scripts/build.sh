@@ -16,13 +16,17 @@ echo "using tag: $tag"
 
 echo $CR_PAT | docker login ghcr.io -u fidiego --password-stdin
 
+# clean up "registry" file
+rm -f images.txt
+
 echo "Building Docker images for containers..."
-# Iterate through each container directory
+
 for dir in $directories; do
   container_path="./containers/$dir"
   container_name="$dir"
   ghcr_tag="$repo/$dir:$tag"
   echo "> ghcr.io tag: $ghcr_tag"
+  echo "$dir $ghcr_tag" >> images.txt
 
     # Check if directory exists and contains a Dockerfile
     if [ -d "$container_path" ] && [ -f "$container_path/Dockerfile" ]; then
