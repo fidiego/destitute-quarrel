@@ -7,7 +7,8 @@ variable "install_id" {
 }
 
 variable "upstream_registry_url" {
-  type = string
+  type    = string
+  default = "ghcr.io"
 }
 
 variable "credential_arn" {
