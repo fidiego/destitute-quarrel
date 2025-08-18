@@ -58,6 +58,39 @@ docker pull {{ .nuon.install_stack.outputs.account_id }}.dkr.ecr.{{$region}}.ama
 
 1. make this app accept an arbitrary repo.
 
+## Arch
+
+```txt
+┌───────────────────────────────────────┐                              ┌───────────────────────────────┐
+│                                       │                              │                               │
+│                                       │                              │                               │
+│       github.com/username/repo        │   ────docker push────────▶   │             GHCR              │
+│                                       │                              │                               │
+│                                       │                              │                               │
+└───────────────────────────────────────┘                              └───────────────────────────────┘
+
+
+
+                                                     ┌────────────────────────────────────────────────────┐
+                                                     │                  ┌───────────────────────────────┐ │
+                                                     │                  │                               │ │
+                                                     │      .───.       │ ECR: pull through cache rule  │ │   ◀────Nuon Component
+                                                     │     ╱     ╲      │                               │ │
+     once the images are on ECR, any and all         │    ╱       ╲     └───────────────────────────────┘ │
+    infrastructure inside of AWS can make use        │   ;         :    ┌───────────────────────────────┐ │
+     of it. this means it can be used in k8s         │   │         │    │                               │ │
+    deployments and ECS service definitions.         │   │arbitrary│    │                               │ │
+                                                     │   │  infra  │    │              ECR              │ │
+                                                     │   │         │    │                               │ │
+                                                     │   :         ;    │                               │ │
+                                                     │    ╲       ╱     └───────────────────────────────┘ │
+                                                     │     ╲     ╱                                        │
+                                                     │      ╲   ╱                                         │
+                                                     │       `─'                                          │
+                                                     └──────────────────────────────────────────────AWS───┘
+
+```
+
 ## Inputs
 
 <table>
