@@ -9,6 +9,6 @@ directory = "container-demo/src/ecr_pullthroughcache"
 branch    = "main"
 
 [vars]
-install_id = "nuon-{{ .nuon.install.id }}"
+install_id = "{{ .nuon.install.id }}"
 region     = "{{ .nuon.install_stack.outputs.region }}"
 username   = "fidiego" # {{.nuon.inputs.inputs.username}}
